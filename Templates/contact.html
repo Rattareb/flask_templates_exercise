@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <h1>Contact</h1>
+    <p class="lead">Enter your name and email below.</p>
+
+    <form method="POST" action="{{ url_for('contact') }}" class="card p-3 shadow-sm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" type="text" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" type="email" class="form-control" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    {% if submitted %}
+      <div class="alert alert-success mt-3">
+        <strong>Submitted!</strong><br>
+        Name: {{ name }}<br>
+        Email: {{ email }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
